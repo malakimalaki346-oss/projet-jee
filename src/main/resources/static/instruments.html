@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Instruments - École de Musique</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); padding: 20px; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; padding: 30px; }
+        h1 { color: #667eea; }
+        .btn-back { background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; }
+        .status { padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+        .disponible { background: #c6f6d5; color: #22543d; }
+        .indisponible { background: #fed7d7; color: #742a2a; }
+        .loading { text-align: center; padding: 20px; color: #666; }
+        .error { color: red; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="btn-back">← Retour à l'accueil</a>
+        <h1>🎸 Liste des Instruments</h1>
+        <div id="loading" class="loading">Chargement...</div>
+        <table id="instruments-table" style="display:none;">
+            <thead>
+                <tr><th>ID</th><th>Nom</th><th>Famille</th><th>Code Série</th><th>Prix Location</th><th>Disponibilité</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script>
+        fetch('/api/instruments')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                const table = document.getElementById('instruments-table');
+                const tbody = table.querySelector('tbody');
+                data.forEach(i => {
+                    const row = tbody.insertRow();
+                    row.insertCell(0).textContent = i.id;
+                    row.insertCell(1).textContent = i.nom;
+                    row.insertCell(2).textContent = i.famille;
+                    row.insertCell(3).textContent = i.codeSerie || '-';
+                    row.insertCell(4).textContent = (i.prixLocation || 0) + ' €';
+                    row.insertCell(5).innerHTML = `<span class="status ${i.disponibilite ? 'disponible' : 'indisponible'}">${i.disponibilite ? 'Disponible' : 'Indisponible'}</span>`;
+                });
+                table.style.display = 'table';
+            })
+            .catch(err => {
+                document.getElementById('loading').innerHTML = '<div class="error">❌ Erreur: ' + err.message + '</div>';
+            });
+    </script>
+</body>
+</html>

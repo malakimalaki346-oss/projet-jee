@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>École de Musique Harmony</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #667eea; margin-bottom: 10px; }
+        .author { color: #666; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #eee; }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .menu a {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            font-weight: bold;
+        }
+        .menu a:hover { transform: translateY(-3px); }
+        .stats {
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .stats h3 { margin-bottom: 15px; color: #764ba2; }
+        .stat-item {
+            display: inline-block;
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .stat-number { font-size: 28px; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; font-size: 12px; margin-top: 5px; }
+        .api-section {
+            background: #f7f9fc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .api-endpoint {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            font-family: monospace;
+        }
+        .method {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 10px;
+            background: #48bb78;
+            color: white;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+        .loading { text-align: center; padding: 20px; color: #666; }
+        .error { color: red; text-align: center; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 École de Musique Harmony</h1>
+        <div class="author">
+            Système de Gestion - Développé par <strong>Malak Nait Haddou</strong>
+        </div>
+        
+        <div class="menu">
+            <a href="/instruments.html">🎸 Instruments</a>
+            <a href="/professeurs.html">👨‍🏫 Professeurs</a>
+            <a href="/cours.html">📚 Cours</a>
+            <a href="/statistiques.html">📊 Statistiques</a>
+        </div>
+        
+        <div class="stats">
+            <h3>📈 Statistiques de l'École</h3>
+            <div id="stats-container">
+                <div class="loading">Chargement des statistiques...</div>
+            </div>
+        </div>
+        
+        <div class="api-section">
+            <h3>🔌 API Disponibles</h3>
+            <div class="api-endpoint">
+                <span class="method">GET</span>
+                <a href="/api/instruments" target="_blank">/api/instruments</a> - Liste des instruments
+            </div>
+            <div class="api-endpoint">
+                <span class="method">GET</span>
+                <a href="/api/professeurs" target="_blank">/api/professeurs</a> - Liste des professeurs
+            </div>
+            <div class="api-endpoint">
+                <span class="method">GET</span>
+                <a href="/api/cours" target="_blank">/api/cours</a> - Liste des cours
+            </div>
+            <div class="api-endpoint">
+                <span class="method">GET</span>
+                <a href="/api/statistiques/tableau-bord" target="_blank">/api/statistiques/tableau-bord</a> - Tableau de bord
+            </div>
+            <div class="api-endpoint">
+                <span class="method">GET</span>
+                <a href="/h2-console" target="_blank">/h2-console</a> - Console H2 Database
+            </div>
+        </div>
+        
+        <footer>
+            © 2026 École de Musique Harmony | Tous droits réservés
+        </footer>
+    </div>
+    
+    <script>
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/statistiques/tableau-bord');
+                if (!response.ok) throw new Error('Erreur de chargement');
+                const data = await response.json();
+                
+                const statsHtml = `
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                        <div class="stat-item">
+                            <div class="stat-number">${data.totalInstruments || 0}</div>
+                            <div class="stat-label">Instruments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${data.totalProfesseurs || 0}</div>
+                            <div class="stat-label">Professeurs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${data.totalCoursActifs || 0}</div>
+                            <div class="stat-label">Cours Actifs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${data.instrumentsDisponibles || 0}</div>
+                            <div class="stat-label">Instruments Disponibles</div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('stats-container').innerHTML = statsHtml;
+            } catch (error) {
+                document.getElementById('stats-container').innerHTML = '<div class="error">⚠️ Impossible de charger les statistiques</div>';
+                console.error('Erreur:', error);
+            }
+        }
+        
+        loadStats();
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques - École de Musique</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); padding: 20px; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; padding: 30px; }
+        h1 { color: #667eea; }
+        .btn-back { background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px; }
+        .card { background: #f7f9fc; padding: 20px; margin: 20px 0; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; }
+        .stat-number { font-size: 28px; font-weight: bold; color: #667eea; }
+        .loading { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="btn-back">← Retour à l'accueil</a>
+        <h1>📊 Statistiques</h1>
+        
+        <div class="card">
+            <h3>Tableau de bord</h3>
+            <div id="dashboard" class="loading">Chargement...</div>
+        </div>
+        
+        <div class="card">
+            <h3>📅 Cours par jour de la semaine</h3>
+            <div id="cours-semaine" class="loading">Chargement...</div>
+        </div>
+        
+        <div class="card">
+            <h3>🎵 Popularité des instruments</h3>
+            <div id="popularite" class="loading">Chargement...</div>
+        </div>
+    </div>
+    
+    <script>
+        // Tableau de bord
+        fetch('/api/statistiques/tableau-bord')
+            .then(res => res.json())
+            .then(data => {
+                const html = `
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div><span class="stat-number">${data.totalInstruments || 0}</span><br>Instruments</div>
+                        <div><span class="stat-number">${data.totalProfesseurs || 0}</span><br>Professeurs</div>
+                        <div><span class="stat-number">${data.totalCoursActifs || 0}</span><br>Cours Actifs</div>
+                        <div><span class="stat-number">${data.instrumentsDisponibles || 0}</span><br>Instruments Disponibles</div>
+                    </div>
+                `;
+                document.getElementById('dashboard').innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('dashboard').innerHTML = '❌ Erreur: ' + err.message;
+            });
+        
+        // Cours par semaine
+        fetch('/api/statistiques/cours-par-semaine')
+            .then(res => res.json())
+            .then(data => {
+                let html = ' <table><tr><th>Jour</th><th>Nombre de cours</th></tr>';
+                const jours = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+                jours.forEach(j => {
+                    html += `<tr><td>${j}</td><td>${data[j] || 0}</td></tr>`;
+                });
+                html += '</table>';
+                document.getElementById('cours-semaine').innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('cours-semaine').innerHTML = '❌ Erreur: ' + err.message;
+            });
+        
+        // Popularité des instruments
+        fetch('/api/statistiques/popularite-instruments')
+            .then(res => res.json())
+            .then(data => {
+                let html = ' <table><tr><th>Instrument</th><th>Famille</th><th>Nombre de cours</th></tr>';
+                data.slice(0, 10).forEach(i => {
+                    html += `<tr><td>${i[0] || i.nom}</td><td>${i[1] || i.famille}</td><td>${i[2] || i.nombre_cours}</td></tr>`;
+                });
+                html += '</table>';
+                document.getElementById('popularite').innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('popularite').innerHTML = '❌ Erreur: ' + err.message;
+            });
+    </script>
+</body>
+</html>

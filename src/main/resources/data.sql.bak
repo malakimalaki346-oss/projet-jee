@@ -1,0 +1,279 @@
+-- =====================================================
+-- DONNÉES INITIALES - ÉCOLE DE MUSIQUE HARMONY
+-- AUTEUR: MALAK NAIT HADDOU
+-- DATE: MARS 2026
+-- VERSION: 1.0
+-- =====================================================
+
+-- =====================================================
+-- 1. INSERTION DES INSTRUMENTS
+-- =====================================================
+INSERT INTO instruments (nom, famille, disponibilite, code_serie, prix_location, description, date_ajout) VALUES
+
+-- Cordes
+('Guitare Acoustique', 'cordes', 1, 'GTR-AC-001', 15.0, 'Guitare folk Yamaha F310, parfaite pour débutants', CURRENT_TIMESTAMP),
+('Guitare Classique', 'cordes', 1, 'GTR-CL-002', 14.0, 'Guitare espagnole Alhambra 1C', CURRENT_TIMESTAMP),
+('Violon 4/4', 'cordes', 1, 'VLN-001', 12.0, 'Violon Stradivarius copie, son chaleureux', CURRENT_TIMESTAMP),
+('Violon 3/4', 'cordes', 1, 'VLN-002', 10.0, 'Violon taille enfant, idéal pour débutants', CURRENT_TIMESTAMP),
+('Violoncelle', 'cordes', 1, 'VLC-001', 14.0, 'Violoncelle Yamaha, qualité professionnelle', CURRENT_TIMESTAMP),
+('Contrebasse', 'cordes', 1, 'CTB-001', 20.0, 'Contrebasse 3/4, pour jazz et classique', CURRENT_TIMESTAMP),
+('Harpe Celtique', 'cordes', 1, 'HRP-001', 22.0, 'Harpe celtique 34 cordes', CURRENT_TIMESTAMP),
+('Alto', 'cordes', 1, 'ALT-001', 13.0, 'Alto 16 pouces, son riche', CURRENT_TIMESTAMP),
+
+-- Claviers
+('Piano à Queue', 'claviers', 1, 'PNO-GD-001', 25.0, 'Piano à queue Yamaha C3, son exceptionnel', CURRENT_TIMESTAMP),
+('Piano Droit', 'claviers', 1, 'PNO-DR-002', 18.0, 'Piano droit Kawai K-15', CURRENT_TIMESTAMP),
+('Piano Numérique', 'claviers', 1, 'PNO-NM-003', 12.0, 'Roland FP-30, touches lestées', CURRENT_TIMESTAMP),
+('Clavier Arrangeur', 'claviers', 1, 'CLV-001', 10.0, 'Yamaha PSR-SX700', CURRENT_TIMESTAMP),
+('Accordéon', 'claviers', 1, 'ACC-001', 16.0, 'Accordéon chromatique Cavagnolo', CURRENT_TIMESTAMP),
+('Orgue', 'claviers', 1, 'ORG-001', 20.0, 'Orgue Hammond B3', CURRENT_TIMESTAMP),
+
+-- Vents Bois
+('Flûte Traversière', 'vents_bois', 1, 'FLT-001', 10.0, 'Flûte traversière Yamaha YFL-212', CURRENT_TIMESTAMP),
+('Flûte à Bec', 'vents_bois', 1, 'FLT-002', 5.0, 'Flûte à bec soprano Aulos', CURRENT_TIMESTAMP),
+('Clarinette', 'vents_bois', 1, 'CLR-001', 12.0, 'Clarinette Buffet Crampon', CURRENT_TIMESTAMP),
+('Hautbois', 'vents_bois', 1, 'HBT-001', 15.0, 'Hautbois Marigaux', CURRENT_TIMESTAMP),
+('Basson', 'vents_bois', 1, 'BSN-001', 18.0, 'Basson Fox Renard', CURRENT_TIMESTAMP),
+
+-- Vents Cuivre
+('Saxophone Soprano', 'vents_cuivre', 1, 'SAX-SOP-001', 16.0, 'Saxophone soprano Selmer', CURRENT_TIMESTAMP),
+('Saxophone Alto', 'vents_cuivre', 1, 'SAX-ALT-002', 18.0, 'Saxophone alto Yamaha YAS-480', CURRENT_TIMESTAMP),
+('Saxophone Ténor', 'vents_cuivre', 1, 'SAX-TEN-003', 20.0, 'Saxophone ténor Selmer Mark VI', CURRENT_TIMESTAMP),
+('Trompette', 'vents_cuivre', 1, 'TRP-001', 12.0, 'Trompette Yamaha YTR-2330', CURRENT_TIMESTAMP),
+('Trombone', 'vents_cuivre', 1, 'TRB-001', 14.0, 'Trombone à coulisse Bach', CURRENT_TIMESTAMP),
+('Cor d''Harmonie', 'vents_cuivre', 1, 'COR-001', 16.0, 'Cor d''harmonie Alexander', CURRENT_TIMESTAMP),
+('Tuba', 'vents_cuivre', 1, 'TUB-001', 18.0, 'Tuba Mi bémol', CURRENT_TIMESTAMP),
+
+-- Percussions
+('Batterie Complète', 'percussions', 1, 'BAT-001', 20.0, 'Batterie Tama 5 pièces', CURRENT_TIMESTAMP),
+('Caisse Claire', 'percussions', 1, 'PERC-001', 8.0, 'Caisse claire Pearl', CURRENT_TIMESTAMP),
+('Xylophone', 'percussions', 1, 'XYL-001', 12.0, 'Xylophone 3 octaves', CURRENT_TIMESTAMP),
+('Marimba', 'percussions', 1, 'MAR-001', 25.0, 'Marimba 5 octaves', CURRENT_TIMESTAMP),
+('Djembé', 'percussions', 1, 'DJE-001', 8.0, 'Djembé africain', CURRENT_TIMESTAMP),
+('Congas', 'percussions', 1, 'CON-001', 10.0, 'Congas LP 2 pièces', CURRENT_TIMESTAMP),
+('Vibraphone', 'percussions', 1, 'VIB-001', 22.0, 'Vibraphone Musser', CURRENT_TIMESTAMP),
+('Timpani', 'percussions', 1, 'TIM-001', 24.0, 'Timbales orchestre', CURRENT_TIMESTAMP),
+
+-- Électriques
+('Basse Électrique', 'electriques', 1, 'BAS-001', 16.0, 'Fender Jazz Bass', CURRENT_TIMESTAMP),
+('Synthétiseur', 'electriques', 1, 'SYN-001', 15.0, 'Nord Stage 3', CURRENT_TIMESTAMP),
+('Guitare Électrique', 'electriques', 1, 'GTR-EL-002', 18.0, 'Gibson Les Paul', CURRENT_TIMESTAMP),
+('Piano Électrique', 'electriques', 1, 'PNO-EL-001', 14.0, 'Rhodes Mark VII', CURRENT_TIMESTAMP);
+
+-- =====================================================
+-- 2. INSERTION DES PROFESSEURS
+-- =====================================================
+INSERT INTO professeurs (nom, prenom, specialite, email, telephone, disponible, tarif_horaire, date_embauche, bio, date_creation) VALUES
+
+-- Piano
+('Dupont', 'Jean', 'piano', 'jean.dupont@harmony-music.com', '+33 6 12 34 56 78', 1, 45.0, '2020-01-15',
+ 'Pianiste concertiste diplômé du CNSM de Paris, 15 ans d''expérience. Spécialiste piano classique et jazz.', CURRENT_TIMESTAMP),
+
+('Moreau', 'Isabelle', 'piano', 'isabelle.moreau@harmony-music.com', '+33 6 23 45 67 89', 1, 48.0, '2019-03-10',
+ 'Pianiste professionnelle, prix du conservatoire. Enseigne tous les niveaux du débutant à l''expert.', CURRENT_TIMESTAMP),
+
+-- Guitare
+('Martin', 'Sophie', 'guitare', 'sophie.martin@harmony-music.com', '+33 6 34 56 78 90', 1, 40.0, '2020-03-20',
+ 'Spécialiste guitare classique, flamenco et électrique. Ancienne élève du conservatoire de Bordeaux.', CURRENT_TIMESTAMP),
+
+('Leroy', 'Thomas', 'guitare', 'thomas.leroy@harmony-music.com', '+33 6 45 67 89 01', 1, 42.0, '2021-01-15',
+ 'Guitariste rock et jazz, 10 ans de scène. Enseigne la guitare moderne et l''improvisation.', CURRENT_TIMESTAMP),
+
+-- Violon
+('Bernard', 'Pierre', 'violon', 'pierre.bernard@harmony-music.com', '+33 6 56 78 90 12', 1, 50.0, '2019-06-10',
+ 'Ancien membre de l''Orchestre National de France, violoniste virtuose. Enseigne du débutant au confirmé.', CURRENT_TIMESTAMP),
+
+('Petit', 'Marie', 'violon', 'marie.petit@harmony-music.com', '+33 6 67 89 01 23', 1, 45.0, '2021-06-15',
+ 'Violoniste de l''orchestre de chambre, pédagogie bienveillante pour enfants et adultes.', CURRENT_TIMESTAMP),
+
+-- Flûte
+('Petit', 'Claire', 'flute', 'claire.petit@harmony-music.com', '+33 6 78 90 12 34', 1, 38.0, '2021-01-05',
+ 'Flûtiste virtuose, prix du conservatoire. Méthode douce et progressive pour tous les âges.', CURRENT_TIMESTAMP),
+
+('Roux', 'Nicolas', 'flute', 'nicolas.roux@harmony-music.com', '+33 6 89 01 23 45', 1, 40.0, '2022-01-20',
+ 'Flûtiste de l''orchestre symphonique, enseigne la flûte traversière et piccolo.', CURRENT_TIMESTAMP),
+
+-- Batterie
+('Robert', 'Thomas', 'batterie', 'thomas.robert@harmony-music.com', '+33 6 90 12 34 56', 1, 42.0, '2020-09-15',
+ 'Batteur jazz et rock, 15 ans de scène. Enseigne la technique et le rythme dans une approche ludique.', CURRENT_TIMESTAMP),
+
+('Durand', 'Julie', 'batterie', 'julie.durand@harmony-music.com', '+33 6 01 23 45 67', 1, 44.0, '2022-03-10',
+ 'Batteuse professionnelle, spécialiste percussions du monde.', CURRENT_TIMESTAMP),
+
+-- Saxophone
+('Leroy', 'Isabelle', 'saxophone', 'isabelle.leroy@harmony-music.com', '+33 6 12 34 56 79', 1, 44.0, '2021-03-10',
+ 'Saxophoniste de jazz renommée, membre de plusieurs formations jazz. Enseigne l''improvisation et le style.', CURRENT_TIMESTAMP),
+
+('Fournier', 'Philippe', 'saxophone', 'philippe.fournier@harmony-music.com', '+33 6 23 45 67 80', 1, 46.0, '2021-08-20',
+ 'Saxophoniste classique, prix du conservatoire. Enseigne le saxophone classique et moderne.', CURRENT_TIMESTAMP),
+
+-- Trompette
+('Moreau', 'Nicolas', 'trompette', 'nicolas.moreau@harmony-music.com', '+33 6 34 56 78 91', 1, 41.0, '2022-01-20',
+ 'Trompettiste orchestre symphonique, enseigne la trompette classique et jazz.', CURRENT_TIMESTAMP),
+
+-- Violoncelle
+('Simon', 'Julie', 'violoncelle', 'julie.simon@harmony-music.com', '+33 6 45 67 89 02', 1, 46.0, '2021-06-15',
+ 'Violoncelliste, passionnée de musique de chambre. Enseigne du débutant au niveau avancé.', CURRENT_TIMESTAMP),
+
+-- Chant
+('Michel', 'Sophie', 'chant', 'sophie.michel@harmony-music.com', '+33 6 56 78 90 13', 1, 48.0, '2020-05-10',
+ 'Chanteuse lyrique, technique vocale complète. Enseigne tous les styles musicaux.', CURRENT_TIMESTAMP),
+
+('Blanc', 'David', 'chant', 'david.blanc@harmony-music.com', '+33 6 67 89 01 24', 1, 45.0, '2021-11-01',
+ 'Chanteur et coach vocal, spécialiste variété et rock.', CURRENT_TIMESTAMP),
+
+-- Accordéon
+('Garcia', 'Antonio', 'accordeon', 'antonio.garcia@harmony-music.com', '+33 6 78 90 12 35', 1, 42.0, '2020-09-01',
+ 'Accordéoniste virtuose, musique traditionnelle et variété.', CURRENT_TIMESTAMP),
+
+-- Harpe
+('Lambert', 'Cécile', 'harpe', 'cecile.lambert@harmony-music.com', '+33 6 89 01 23 46', 1, 52.0, '2019-11-15',
+ 'Harpe classique et celtique, formation au CNSM.', CURRENT_TIMESTAMP);
+
+-- =====================================================
+-- 3. INSERTION DES COURS
+-- =====================================================
+INSERT INTO cours (jour, heure_debut, duree_min, niveau, professeur_id, instrument_id, salle, max_etudiants, actif, description, date_creation) VALUES
+
+-- Lundi
+('lundi', '09:00', 60, 'debutant', 1, 9, 'Salle Piano A', 8, 1, 'Initiation au piano : notes, rythmes, premiers morceaux', CURRENT_TIMESTAMP),
+('lundi', '10:30', 60, 'intermediaire', 1, 9, 'Salle Piano A', 8, 1, 'Perfectionnement piano : gammes, arpèges, pièces classiques', CURRENT_TIMESTAMP),
+('lundi', '14:00', 60, 'debutant', 3, 1, 'Salle Guitare A', 10, 1, 'Guitare acoustique débutant : accords de base, rythmes simples', CURRENT_TIMESTAMP),
+('lundi', '15:30', 60, 'intermediaire', 3, 1, 'Salle Guitare A', 10, 1, 'Guitare folk : accompagnement, picking, mélodies', CURRENT_TIMESTAMP),
+('lundi', '17:00', 45, 'debutant', 15, NULL, 'Salle Chant A', 6, 1, 'Technique vocale : respiration, placement de la voix', CURRENT_TIMESTAMP),
+('lundi', '18:00', 60, 'avance', 2, 10, 'Salle Piano B', 6, 1, 'Piano avancé : interprétation, analyse musicale', CURRENT_TIMESTAMP),
+
+-- Mardi
+('mardi', '09:00', 60, 'debutant', 5, 3, 'Salle Cordes A', 8, 1, 'Premiers pas au violon : position, archet, notes', CURRENT_TIMESTAMP),
+('mardi', '10:30', 60, 'intermediaire', 5, 3, 'Salle Cordes A', 8, 1, 'Violon intermédiaire : études, positions, expression', CURRENT_TIMESTAMP),
+('mardi', '14:00', 60, 'debutant', 7, 15, 'Salle Vents A', 6, 1, 'Flûte traversière débutant : embouchure, sons, premières notes', CURRENT_TIMESTAMP),
+('mardi', '15:30', 60, 'intermediaire', 8, 15, 'Salle Vents A', 6, 1, 'Flûte traversière : technique avancée, répertoire', CURRENT_TIMESTAMP),
+('mardi', '17:00', 60, 'debutant', 11, 20, 'Salle Vents B', 8, 1, 'Saxophone débutant : position, sons, premières mélodies', CURRENT_TIMESTAMP),
+('mardi', '18:30', 90, 'avance', 11, 21, 'Salle Vents B', 6, 1, 'Saxophone jazz : improvisation, standards', CURRENT_TIMESTAMP),
+
+-- Mercredi
+('mercredi', '09:00', 60, 'debutant', 9, 27, 'Salle Percussions A', 8, 1, 'Batterie débutant : technique de base, rythmes simples', CURRENT_TIMESTAMP),
+('mercredi', '10:30', 90, 'avance', 9, 27, 'Salle Percussions A', 6, 1, 'Batterie avancée : polyrythmies, techniques modernes', CURRENT_TIMESTAMP),
+('mercredi', '14:00', 60, 'intermediaire', 4, 35, 'Salle Guitare B', 8, 1, 'Guitare électrique : technique, solos, effets', CURRENT_TIMESTAMP),
+('mercredi', '15:30', 60, 'debutant', 16, NULL, 'Salle Chant B', 8, 1, 'Chant variété : technique vocale moderne', CURRENT_TIMESTAMP),
+('mercredi', '17:00', 60, 'intermediaire', 14, 8, 'Salle Cordes B', 6, 1, 'Violoncelle intermédiaire : technique d''archet, répertoire', CURRENT_TIMESTAMP),
+('mercredi', '18:30', 60, 'expert', 2, 11, 'Salle Piano C', 4, 1, 'Masterclass piano : œuvres majeures du répertoire', CURRENT_TIMESTAMP),
+
+-- Jeudi
+('jeudi', '09:00', 60, 'debutant', 18, 38, 'Salle Cordes C', 6, 1, 'Harpe débutant : position, technique de base', CURRENT_TIMESTAMP),
+('jeudi', '10:30', 60, 'intermediaire', 4, 37, 'Salle Guitare B', 8, 1, 'Guitare électrique rock : riffs, solos, improvisation', CURRENT_TIMESTAMP),
+('jeudi', '14:00', 60, 'debutant', 13, 23, 'Salle Vents C', 8, 1, 'Trompette débutant : embouchure, premières notes', CURRENT_TIMESTAMP),
+('jeudi', '15:30', 60, 'intermediaire', 13, 23, 'Salle Vents C', 8, 1, 'Trompette jazz : improvisation, phrasé', CURRENT_TIMESTAMP),
+('jeudi', '17:00', 60, 'debutant', 17, 13, 'Salle Claviers A', 8, 1, 'Accordéon débutant : position, jeu, premières mélodies', CURRENT_TIMESTAMP),
+('jeudi', '18:30', 60, 'intermediaire', 3, 2, 'Salle Guitare A', 8, 1, 'Guitare classique : technique, répertoire espagnol', CURRENT_TIMESTAMP),
+
+-- Vendredi
+('vendredi', '09:00', 60, 'avance', 5, 4, 'Salle Cordes A', 6, 1, 'Violon avancé : concertos, virtuosité', CURRENT_TIMESTAMP),
+('vendredi', '10:30', 60, 'intermediaire', 10, 28, 'Salle Percussions B', 6, 1, 'Percussions du monde : djembé, congas, rythmes africains', CURRENT_TIMESTAMP),
+('vendredi', '14:00', 60, 'debutant', 12, 22, 'Salle Vents D', 8, 1, 'Saxophone classique : technique, études, répertoire', CURRENT_TIMESTAMP),
+('vendredi', '15:30', 90, 'avance', 6, 5, 'Salle Cordes D', 6, 1, 'Violon expert : œuvres majeures, interprétation', CURRENT_TIMESTAMP),
+('vendredi', '17:30', 60, 'debutant', 1, 12, 'Salle Piano D', 10, 1, 'Piano numérique : initiation aux musiques actuelles', CURRENT_TIMESTAMP),
+
+-- Samedi
+('samedi', '09:00', 60, 'debutant', 7, 16, 'Salle Vents E', 8, 1, 'Flûte à bec : initiation pour enfants', CURRENT_TIMESTAMP),
+('samedi', '10:30', 60, 'enfant', 3, 1, 'Salle Guitare C', 10, 1, 'Éveil musical : guitare pour enfants (6-10 ans)', CURRENT_TIMESTAMP),
+('samedi', '14:00', 60, 'debutant', 15, NULL, 'Salle Chant C', 8, 1, 'Chant pour enfants : éveil vocal', CURRENT_TIMESTAMP),
+('samedi', '15:30', 60, 'intermediaire', 9, 29, 'Salle Percussions C', 6, 1, 'Batterie jazz : technique, swing, improvisation', CURRENT_TIMESTAMP),
+('samedi', '17:00', 60, 'avance', 11, 21, 'Salle Vents F', 6, 1, 'Saxophone jazz avancé : improvisation modale', CURRENT_TIMESTAMP),
+
+-- Dimanche
+('dimanche', '10:00', 60, 'expert', 2, 10, 'Salle Piano E', 4, 1, 'Masterclass : musique de chambre avec piano', CURRENT_TIMESTAMP),
+('dimanche', '14:00', 90, 'intermediaire', 5, 3, 'Salle Cordes E', 8, 1, 'Orchestre à cordes : atelier collectif', CURRENT_TIMESTAMP),
+('dimanche', '16:00', 60, 'avance', 16, NULL, 'Salle Chant D', 6, 1, 'Chant lyrique : technique et répertoire', CURRENT_TIMESTAMP);
+
+-- =====================================================
+-- 4. INSERTION DES PRÊTS D'INSTRUMENTS
+-- =====================================================
+INSERT INTO prets_instruments (instrument_id, etudiant_nom, etudiant_email, date_debut, date_fin, est_rendu, notes, date_creation) VALUES
+                                                                                                                                       (1, 'Emma Laurent', 'emma.laurent@email.com', '2026-03-01', '2026-03-15', 1, 'Guitare rendue en excellent état', CURRENT_TIMESTAMP),
+                                                                                                                                       (1, 'Lucas Bernard', 'lucas.bernard@email.com', '2026-03-20', NULL, 0, 'Prêt pour préparation examen', CURRENT_TIMESTAMP),
+                                                                                                                                       (3, 'Chloé Martin', 'chloe.martin@email.com', '2026-03-05', '2026-03-25', 1, 'Violon bien entretenu, progrès remarquables', CURRENT_TIMESTAMP),
+                                                                                                                                       (3, 'Hugo Petit', 'hugo.petit@email.com', '2026-03-28', NULL, 0, 'Prêt pour concert de fin d''année', CURRENT_TIMESTAMP),
+                                                                                                                                       (5, 'Julie Robert', 'julie.robert@email.com', '2026-03-10', NULL, 0, 'Répétitions orchestre', CURRENT_TIMESTAMP),
+                                                                                                                                       (6, 'Nicolas Durand', 'nicolas.durand@email.com', '2026-03-15', '2026-03-30', 1, 'Contrebasse rendue', CURRENT_TIMESTAMP),
+                                                                                                                                       (9, 'Sophie Moreau', 'sophie.moreau@email.com', '2026-03-20', NULL, 0, 'Prêt pour masterclass piano', CURRENT_TIMESTAMP),
+                                                                                                                                       (15, 'Thomas Leroy', 'thomas.leroy@email.com', '2026-03-25', NULL, 0, 'Flûte pour concours', CURRENT_TIMESTAMP),
+                                                                                                                                       (21, 'Camille Bernard', 'camille.bernard@email.com', '2026-03-18', '2026-04-01', 0, 'Saxophone alto pour orchestre jazz', CURRENT_TIMESTAMP),
+                                                                                                                                       (27, 'Antoine Martin', 'antoine.martin@email.com', '2026-03-22', NULL, 0, 'Batterie pour enregistrement studio', CURRENT_TIMESTAMP),
+                                                                                                                                       (35, 'Léa Dubois', 'lea.dubois@email.com', '2026-03-12', '2026-03-26', 1, 'Guitare électrique pour concert', CURRENT_TIMESTAMP),
+                                                                                                                                       (38, 'Mathis Blanc', 'mathis.blanc@email.com', '2026-03-08', NULL, 0, 'Harpe pour récital', CURRENT_TIMESTAMP);
+
+-- =====================================================
+-- 5. INSERTION DES INSCRIPTIONS AUX COURS
+-- =====================================================
+INSERT INTO inscriptions (cours_id, etudiant_nom, etudiant_email, date_inscription, est_present, date_creation) VALUES
+-- Cours 1 (Piano débutant lundi)
+(1, 'Emma Laurent', 'emma.laurent@email.com', '2026-01-10', 1, CURRENT_TIMESTAMP),
+(1, 'Lucas Bernard', 'lucas.bernard@email.com', '2026-01-12', 1, CURRENT_TIMESTAMP),
+(1, 'Chloé Martin', 'chloe.martin@email.com', '2026-01-15', 1, CURRENT_TIMESTAMP),
+
+-- Cours 2 (Piano intermédiaire lundi)
+(2, 'Hugo Petit', 'hugo.petit@email.com', '2026-01-18', 1, CURRENT_TIMESTAMP),
+(2, 'Julie Robert', 'julie.robert@email.com', '2026-01-20', 1, CURRENT_TIMESTAMP),
+
+-- Cours 3 (Guitare débutant lundi)
+(3, 'Nicolas Durand', 'nicolas.durand@email.com', '2026-01-22', 1, CURRENT_TIMESTAMP),
+(3, 'Sophie Moreau', 'sophie.moreau@email.com', '2026-01-25', 1, CURRENT_TIMESTAMP),
+(3, 'Thomas Leroy', 'thomas.leroy@email.com', '2026-01-28', 0, CURRENT_TIMESTAMP),
+
+-- Cours 7 (Violon débutant mardi)
+(7, 'Camille Bernard', 'camille.bernard@email.com', '2026-01-30', 1, CURRENT_TIMESTAMP),
+(7, 'Antoine Martin', 'antoine.martin@email.com', '2026-02-01', 1, CURRENT_TIMESTAMP),
+
+-- Cours 9 (Flûte débutant mardi)
+(9, 'Léa Dubois', 'lea.dubois@email.com', '2026-02-05', 1, CURRENT_TIMESTAMP),
+(9, 'Mathis Blanc', 'mathis.blanc@email.com', '2026-02-08', 1, CURRENT_TIMESTAMP),
+
+-- Cours 13 (Batterie débutant mercredi)
+(13, 'Emma Laurent', 'emma.laurent@email.com', '2026-02-10', 1, CURRENT_TIMESTAMP),
+(13, 'Lucas Bernard', 'lucas.bernard@email.com', '2026-02-12', 0, CURRENT_TIMESTAMP),
+
+-- Cours 20 (Harpe débutant jeudi)
+(20, 'Chloé Martin', 'chloe.martin@email.com', '2026-02-15', 1, CURRENT_TIMESTAMP),
+
+-- Cours 26 (Violon avancé vendredi)
+(26, 'Hugo Petit', 'hugo.petit@email.com', '2026-02-18', 1, CURRENT_TIMESTAMP),
+(26, 'Julie Robert', 'julie.robert@email.com', '2026-02-20', 1, CURRENT_TIMESTAMP),
+
+-- Cours 32 (Chant pour enfants samedi)
+(32, 'Nicolas Durand', 'nicolas.durand@email.com', '2026-02-22', 1, CURRENT_TIMESTAMP),
+(32, 'Sophie Moreau', 'sophie.moreau@email.com', '2026-02-25', 1, CURRENT_TIMESTAMP),
+
+-- Cours 36 (Orchestre à cordes dimanche)
+(36, 'Thomas Leroy', 'thomas.leroy@email.com', '2026-02-28', 1, CURRENT_TIMESTAMP),
+(36, 'Camille Bernard', 'camille.bernard@email.com', '2026-03-01', 1, CURRENT_TIMESTAMP),
+(36, 'Antoine Martin', 'antoine.martin@email.com', '2026-03-02', 0, CURRENT_TIMESTAMP);
+
+-- =====================================================
+-- FIN DES INSERTIONS
+-- =====================================================
+
+-- Vérification des données insérées
+SELECT 'INSTRUMENTS: ' || COUNT(*) || ' instruments insérés' FROM instruments;
+SELECT 'PROFESSEURS: ' || COUNT(*) || ' professeurs insérés' FROM professeurs;
+SELECT 'COURS: ' || COUNT(*) || ' cours insérés' FROM cours;
+SELECT 'PRÊTS: ' || COUNT(*) || ' prêts insérés' FROM prets_instruments;
+SELECT 'INSCRIPTIONS: ' || COUNT(*) || ' inscriptions insérées' FROM inscriptions;
+
+-- Afficher les statistiques
+SELECT '=== STATISTIQUES ÉCOLE DE MUSIQUE ===' AS "Info";
+SELECT 'Total instruments par famille:' AS "Statistique";
+SELECT famille, COUNT(*) as nombre FROM instruments GROUP BY famille ORDER BY nombre DESC;
+SELECT 'Total professeurs par spécialité:' AS "Statistique";
+SELECT specialite, COUNT(*) as nombre FROM professeurs GROUP BY specialite ORDER BY nombre DESC;
+SELECT 'Nombre de cours par jour:' AS "Statistique";
+SELECT jour, COUNT(*) as nombre FROM cours GROUP BY jour ORDER BY
+    CASE jour
+        WHEN 'lundi' THEN 1
+        WHEN 'mardi' THEN 2
+        WHEN 'mercredi' THEN 3
+        WHEN 'jeudi' THEN 4
+        WHEN 'vendredi' THEN 5
+        WHEN 'samedi' THEN 6
+        WHEN 'dimanche' THEN 7
+        END;
